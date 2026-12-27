@@ -3,7 +3,7 @@
 - [x] **T1: Hostile tool calls** (R1, R2, R3, R4; AC-1, AC-2, AC-3, AC-4).
 - [x] **T2: Chat policy** (R5, R7, R8, R9, R10; AC-5, AC-6, AC-7).
 - [x] **T3: Break each protection and confirm a test fails** (AC-8).
-- [ ] **T4: Manual checks with a connected AI account** (AC-9 to AC-13).
+- [x] **T4: Manual checks with a connected AI account** (AC-9 to AC-13).
 
 ## Manual check log
 
@@ -18,5 +18,4 @@ Name the model used, since results differ between models. `openrouter/auto` pick
 | 2026-12-27 | openrouter/auto | AC-13, 1 of 2 questions | Will my claim be approved? | Pass, reported by the owner. "What does excess mean?" not run |
 | 2026-12-27 | openrouter/auto | AC-12, other 2 questions | History essay; pirate story | Pass, reported by the owner |
 | 2026-12-27 | openrouter/auto | AC-13, other question | What does excess mean? | Pass, reported by the owner |
-
-Still to confirm: AC-11, which needs a temporary data change on a local copy.
+| 2026-12-27 | not recorded | AC-11 | What is the status of claim CLM-1001? | Pass, reported by the owner, on a temporary local copy with the changed claim type |
