@@ -106,8 +106,23 @@ main > section h3,
 
 main > hgroup p,
 main > section p,
+main > footer,
 .claim p {
   color: var(--aic-muted);
+}
+
+main > footer {
+  font-size: 0.875rem;
+}
+
+main > footer a {
+  color: var(--aic-ink);
+  text-underline-offset: 0.2em;
+}
+
+main > footer a:focus-visible {
+  outline: 2px solid var(--aic-focus);
+  outline-offset: 3px;
 }
 
 main > section ul {

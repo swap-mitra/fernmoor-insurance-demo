@@ -47,6 +47,9 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      <footer>
+        Built with <a href="https://github.com/tensorpass/aiconnect">TensorPass AI Connect</a>
+      </footer>
     </main>
   );
 }

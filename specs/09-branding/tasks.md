@@ -16,3 +16,4 @@
 | 2026-12-27 | AC-4 | Pass on the live site. The picture loads from the new address at 1200 by 630 |
 | 2026-12-27 | AC-5, AC-7 | Pass. No old links left, and the old GitHub link and old live address both redirect |
 | 2026-12-27 | T5 | Pass. GitHub reports a custom preview picture |
+| 2026-12-27 | Added after sign-off, at the owner's request | Footer line "Built with TensorPass AI Connect". Contrast, 320 px width and keyboard focus pass in light and dark |
