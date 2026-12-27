@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { McpToolSource } from '@tensorpass/aiconnect';
+import { claimFound } from '../../../lib/claimStatus.ts';
 import { POST } from './route.ts';
 
 const tools = new McpToolSource('http://localhost:3000/api/mcp', 'test', {
@@ -26,9 +27,12 @@ const OWN_CLAIM = { id: 'CLM-1001', type: 'Water damage', status: 'In review', u
 
 test('the chat\'s tool source can look up only the demo user\'s own claims', async () => {
   assert.deepEqual((await tools.listTools()).map((tool) => tool.name), ['get_claim_status']);
-  assert.deepEqual(JSON.parse(await lookup({ claimId: 'CLM-1001' })), OWN_CLAIM);
+  const found = await lookup({ claimId: 'CLM-1001' });
+  assert.deepEqual(JSON.parse(found), OWN_CLAIM);
+  assert.deepEqual(claimFound('get_claim_status', found), OWN_CLAIM, 'the chat can show it as a card');
   const missing = await lookup({ claimId: 'CLM-9999' });
   assert.match(missing, NOT_FOUND);
+  assert.equal(claimFound('get_claim_status', missing), undefined, 'the chat shows no card');
   assert.equal(await lookup({ claimId: 'CLM-1003' }), missing, 'another user\'s claim reads the same as a missing one');
 });
 
