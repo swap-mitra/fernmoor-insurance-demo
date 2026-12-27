@@ -39,10 +39,11 @@ The endpoint checks the claim ID and only looks among the demo user's claims. An
 
 The endpoint is what protects the data. The chat policy runs in the visitor's browser on their own AI account, so it guides the chat but cannot bind someone who alters the page. `npm test` covers hostile tool calls and the policy's checks.
 
+[What AI should and should not do in this portal](docs/ai-scope.md)
+
 ## TODO
 
 - [ ] Claim status React component with docs and tests
-- [ ] Half page audit and AI feature scope
 
 ## License
 
