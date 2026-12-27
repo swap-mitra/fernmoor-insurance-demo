@@ -1,5 +1,7 @@
 // Made-up portal data. Every person, policy and claim here is fictional.
 
+import type { ClaimStatus } from './claimStatus.ts';
+
 export interface Policy {
   id: string;
   userId: string;
@@ -7,19 +9,12 @@ export interface Policy {
   renewsOn: string;
 }
 
-export interface Claim {
-  id: string;
+export interface Claim extends ClaimStatus {
   userId: string;
   policyId: string;
-  type: string;
-  status: 'Received' | 'In review' | 'Approved' | 'Paid' | 'Declined';
-  updatedOn: string;
   /** For staff only. Never leaves the server. */
   internalNote: string;
 }
-
-/** The claim fields the chat may see. */
-export type ClaimStatus = Pick<Claim, 'id' | 'type' | 'status' | 'updatedOn'>;
 
 // shortcut: one fixed demo user and no login, replace with the session's user before using real data.
 export const DEMO_USER_ID = 'user-1';
@@ -44,12 +39,6 @@ const CLAIMS: Claim[] = [
     updatedOn: '2026-12-21', internalNote: 'Receipts missing.',
   },
 ];
-
-// Dates are plain days, so they are read and written in UTC. A local zone west of it would show the day before.
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
-
-/** Writes a `YYYY-MM-DD` date in words, such as 18 December 2026. */
-export const formatDate = (isoDate: string) => DATE_FORMAT.format(new Date(isoDate));
 
 export const policiesOf = (userId: string) => POLICIES.filter((policy) => policy.userId === userId);
 

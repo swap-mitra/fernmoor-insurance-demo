@@ -1,12 +1,11 @@
 import Image from 'next/image';
-import { claimsOf, DEMO_USER_ID, formatDate, policiesOf } from '../lib/portal.ts';
+import { formatDate } from '../lib/claimStatus.ts';
+import { claimsOf, DEMO_USER_ID, policiesOf } from '../lib/portal.ts';
 import { ClaimChat } from './ClaimChat.tsx';
+import { ClaimStatusRow } from './ClaimStatusRow.tsx';
 import icon from './icon.svg';
 import { ThemeSwitch } from './ThemeSwitch.tsx';
 
-const day = (isoDate: string) => <time dateTime={isoDate}>{formatDate(isoDate)}</time>;
-
-// TODO: move the claim rows to a claim status component with docs and tests.
 export default function Home() {
   const policies = policiesOf(DEMO_USER_ID);
   return (
@@ -30,14 +29,7 @@ export default function Home() {
         <ul>
           {claimsOf(DEMO_USER_ID).map((claim) => (
             <li key={claim.id}>
-              <div>
-                <h3>{claim.type}</h3>
-                <p>
-                  {claim.id}, {policies.find(({ id }) => id === claim.policyId)?.type}, {claim.policyId}.
-                  {' '}Updated on {day(claim.updatedOn)}
-                </p>
-              </div>
-              <span className="status" data-status={claim.status}>{claim.status}</span>
+              <ClaimStatusRow claim={claim} policy={policies.find(({ id }) => id === claim.policyId)} />
             </li>
           ))}
         </ul>
@@ -47,10 +39,10 @@ export default function Home() {
         <ul>
           {policies.map((policy) => (
             <li key={policy.id}>
-              <div>
-                <h3>{policy.type}</h3>
-                <p>{policy.id}. Renews on {day(policy.renewsOn)}</p>
-              </div>
+              <h3>{policy.type}</h3>
+              <p>
+                {policy.id}. Renews on <time dateTime={policy.renewsOn}>{formatDate(policy.renewsOn)}</time>
+              </p>
             </li>
           ))}
         </ul>

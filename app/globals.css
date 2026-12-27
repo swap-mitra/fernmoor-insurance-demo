@@ -75,7 +75,7 @@ main {
 }
 
 main > header,
-main > section li {
+.claim {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -84,7 +84,8 @@ main > section li {
 }
 
 main > hgroup :is(h1, p),
-main > section :is(h2, h3, p, ul) {
+main > section :is(h2, h3, p, ul),
+.claim :is(h3, p) {
   margin: 0;
 }
 
@@ -98,12 +99,14 @@ main > section h2 {
   font-size: 1.25rem;
 }
 
-main > section h3 {
+main > section h3,
+.claim h3 {
   font-size: 1rem;
 }
 
 main > hgroup p,
-main > section p {
+main > section p,
+.claim p {
   color: var(--aic-muted);
 }
 
@@ -121,6 +124,18 @@ main > section li {
 
 main > section li + li {
   border-top: 1px solid var(--aic-border);
+}
+
+/* A claim in the chat, under the answer. */
+.claim-card {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--aic-border);
+  border-radius: 12px;
+  background: var(--aic-surface);
+}
+
+.claim-card + .claim-card {
+  margin-top: 0.5rem;
 }
 
 .status {
