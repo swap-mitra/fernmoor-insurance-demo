@@ -21,6 +21,7 @@ A small mock insurance portal that shows an AI chat answering from a site's own 
 | 06   | Deployment                 | The portal and its chat work at a public HTTPS address                       | 01, 03     |
 | 07   | Portal UI and dark mode    | The page is clear on any screen and follows the system light or dark setting | 01         |
 | 08   | Theme switch               | A button switches the page and chat between light and dark, and is remembered | 07         |
+| 09   | Branding                   | The demo has a name, icon, link preview and a complete GitHub page            | 01, 07     |
 
 ## Constraints
 
