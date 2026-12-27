@@ -8,6 +8,6 @@
 | 03 Metering and rate limiting | Approved 2026-12-27 | Built in one go, as approved | Built in one go, as approved | Manual check left |
 | 04 Claim status component | Not started | | | |
 | 05 Audit and AI scope | Not started | | | |
-| 06 Deployment | Approved 2026-12-27 | Written with the build settings | Written with the build settings | Live, firewall rule and chat check left |
+| 06 Deployment | Approved 2026-12-27 | Written with the build settings | Written with the build settings | Live, owner checks left |
 | 07 Portal UI and dark mode | Approved 2026-12-27 | Approved 2026-12-27 | Approved 2026-12-27 | Done 2026-12-27 |
 | 08 Theme switch | Approved 2026-12-27 | Built in one go, as approved | Built in one go, as approved | Done 2026-12-27 |
