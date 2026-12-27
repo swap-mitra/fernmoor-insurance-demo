@@ -1,8 +1,15 @@
-# Insurance portal demo
+<img src="app/icon.svg" width="72" alt="">
 
-A mock insurance portal with an AI chat that looks up the status of a claim. The chat is [AI Connect](https://github.com/tensorpass/aiconnect), so answers run on the visitor's own AI account. All data is made up.
+# Fernmoor
+
+A demo insurance portal where an AI chat looks up the status of a claim. The chat is [AI Connect](https://github.com/tensorpass/aiconnect), so answers run on the visitor's own AI account. Fernmoor is a made-up insurer, and so are its policies and claims.
 
 **Live demo:** https://insurance-portal-demo-chi.vercel.app
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/portal-dark.png">
+  <img src="docs/portal-light.png" alt="The Fernmoor portal, with two claims and two policies, and a button that opens the claims assistant">
+</picture>
 
 ## Run it
 
@@ -36,3 +43,7 @@ The endpoint is what protects the data. The chat policy runs in the visitor's br
 
 - [ ] Claim status React component with docs and tests
 - [ ] Half page audit and AI feature scope
+
+## License
+
+[MIT](LICENSE)
