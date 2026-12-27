@@ -1,0 +1,15 @@
+# 09 Branding and repo presentation: tasks
+
+- [x] **T1: Name, icon and header** (R1, R2, R3, R5; AC-1, AC-2, AC-3).
+- [x] **T2: Link preview** (R4).
+- [x] **T3: License, README and repo page** (R6, R7).
+- [ ] **T4: New live address, then update the links** (R8; AC-4, AC-5, AC-7). The owner changes it in Vercel.
+- [ ] **T5: Upload the preview picture on GitHub.** Owner.
+
+## Check log
+
+| Date | Criterion | Result |
+| --- | --- | --- |
+| 2026-12-27 | AC-1 | Pass in Chrome, light and dark, 1280 and 320 px |
+| 2026-12-27 | AC-2, AC-3 | Pass on the local build. Both icons load |
+| 2026-12-27 | AC-8 | Tests, contrast (5.63:1 lowest), width and keyboard pass. No new dependency |
