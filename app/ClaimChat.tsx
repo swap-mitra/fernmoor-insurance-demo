@@ -4,13 +4,7 @@ import { useState } from 'react';
 import { AiConnect } from '@tensorpass/aiconnect';
 import { AiChatPanel, AiConnectProvider } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
-
-// Runs in the visitor's browser, so it holds public text only.
-const SYSTEM = [
-  'You help a customer of a demo insurance portal check the status of their claims.',
-  'Call get_claim_status before you state a claim\'s status, and state only what it returns.',
-  'If the customer gives no claim ID, ask for it. It looks like CLM-1001.',
-].join(' ');
+import { chatPolicy } from '../lib/chatPolicy.ts';
 
 function createClient() {
   return new AiConnect({
@@ -26,10 +20,10 @@ export function ClaimChat() {
     <AiConnectProvider client={client} locale="en">
       <AiChatPanel
         mcp="/api/mcp"
-        system={SYSTEM}
-        guards={{ scope: 'The status of the customer\'s insurance claims' }}
+        system={chatPolicy.instructions}
+        guards={chatPolicy}
         title="Claims assistant"
-        suggestions={['What is the status of claim CLM-1001?']}
+        suggestions={chatPolicy.sampleQuestions}
         toolLabels={{ get_claim_status: 'Looking up the claim' }}
       />
     </AiConnectProvider>

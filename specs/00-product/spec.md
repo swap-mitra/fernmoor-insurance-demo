@@ -14,7 +14,7 @@ A small mock insurance portal that shows an AI chat answering from a site's own 
 | Spec | Feature                    | Outcome                                                                      | Depends on |
 | ---- | -------------------------- | ---------------------------------------------------------------------------- | ---------- |
 | 01   | Portal and claim lookup    | The page lists policies and claims, and the chat looks up a claim's status   | none       |
-| 02   | Prompt injection cases     | Tests show hostile input cannot get other users' claims or staff-only fields | 01         |
+| 02   | Prompt injection and scope | Hostile input gets no private data, and the chat stays an insurance helper   | 01         |
 | 03   | Metering and rate limiting | The endpoint counts calls and refuses callers over a limit                   | 01         |
 | 04   | Claim status component     | A documented, tested React component shows a claim's status                  | 01         |
 | 05   | Audit and AI scope         | Half a page on what AI should and should not do in this portal               | 01         |

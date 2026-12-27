@@ -32,6 +32,7 @@ The live chat needs AI Wallet or an OpenRouter sign-in, so it is a manual check.
 
 - `lib/portal.ts`: types, mock data and `findClaim`.
 - `app/api/mcp/route.ts`: the lookup endpoint, a stateless MCP server with the tool `get_claim_status`.
+- `lib/chatPolicy.ts`: the chat's instructions, scope and answer checks. Public text, since the browser receives it.
 - `app/ClaimChat.tsx`: the chat, which runs in the browser.
 - `app/ThemeSwitch.tsx`: the light and dark button. The theme is `data-aic-theme` on `<html>`, set early in `app/layout.tsx`.
 - `app/page.tsx`: the portal page, rendered on the server.
