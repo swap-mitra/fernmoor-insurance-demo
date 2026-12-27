@@ -20,7 +20,7 @@ const record = (event: string, details = {}) => {
 };
 
 function portalServer(): McpServer {
-  const server = new McpServer({ name: 'insurance-portal', version: '0.1.0' });
+  const server = new McpServer({ name: 'fernmoor-portal', version: '0.1.0' });
   server.registerTool('get_claim_status', {
     title: 'Look up a claim',
     description: 'Get the type, status and last update of one of the signed-in customer\'s own claims, as JSON.',

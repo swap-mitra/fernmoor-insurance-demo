@@ -1,6 +1,6 @@
-# Insurance portal demo
+# Fernmoor
 
-Mock insurance portal with an AI Connect chat that looks up a claim's status through one MCP tool.
+Demo portal of a made-up insurer with an AI Connect chat that looks up a claim's status through one MCP tool.
 Next.js, React 19 and strict TypeScript. All data is made up.
 
 ## Specs
