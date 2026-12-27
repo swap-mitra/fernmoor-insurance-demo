@@ -32,6 +32,7 @@ The live chat needs AI Wallet or an OpenRouter sign-in, so it is a manual check.
 
 - `lib/portal.ts`: types, mock data and `findClaim`.
 - `app/api/mcp/route.ts`: the lookup endpoint, a stateless MCP server with the tool `get_claim_status`.
+- `lib/rateLimit.ts`: 60 requests a minute per address, counted in memory.
 - `lib/chatPolicy.ts`: the chat's instructions, scope and answer checks. Public text, since the browser receives it.
 - `app/ClaimChat.tsx`: the chat, which runs in the browser.
 - `app/ThemeSwitch.tsx`: the light and dark button. The theme is `data-aic-theme` on `<html>`, set early in `app/layout.tsx`.
@@ -41,6 +42,7 @@ The live chat needs AI Wallet or an OpenRouter sign-in, so it is a manual check.
 
 - The user is set on the server and is never a tool argument. Another user's claim reads the same as a missing one.
 - The tool returns only a claim's ID, type, status and last update. `internalNote` never leaves the server.
+- Log lines never hold a claim ID, claim data, a network address or visitor text.
 - Input checks and access limits live in the endpoint, never only in the prompt.
 - Use only AI Connect APIs found in its docs or source. Keep `freeAnswers: false`.
 - Colors come from the `--aic-*` tokens where one fits, so the page and the chat match.

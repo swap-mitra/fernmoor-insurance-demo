@@ -26,12 +26,11 @@ Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 - `lib/chatPolicy.ts` keeps the chat an insurance helper: its instructions, scope, question length and a block on code in answers.
 - `app/ClaimChat.tsx` is the chat. The browser calls the tool and passes the result to the visitor's model.
 
-The endpoint checks the claim ID and only looks among the demo user's claims. Another user's claim gets the same answer as a missing one. There is no login: the demo user is fixed on the server, so do not put real data behind this.
+The endpoint checks the claim ID and only looks among the demo user's claims. Another user's claim gets the same answer as a missing one. Each network address gets 60 requests a minute, counted in the server's memory, and each lookup writes one JSON log line. There is no login: the demo user is fixed on the server, so do not put real data behind this.
 
 The endpoint is what protects the data. The chat policy runs in the visitor's browser on their own AI account, so it guides the chat but cannot bind someone who alters the page. `npm test` covers hostile tool calls and the policy's checks.
 
 ## TODO
 
-- [ ] Metering and rate limiting on the endpoint
 - [ ] Claim status React component with docs and tests
 - [ ] Half page audit and AI feature scope
