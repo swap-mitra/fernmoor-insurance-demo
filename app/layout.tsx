@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Insurance portal demo',
-  description: 'A mock insurance portal with a chat that looks up claims.',
+  title: 'Fernmoor | Demo insurance portal',
+  description: 'A made-up insurer\'s portal, where an AI chat looks up the status of your claims.',
+  twitter: { card: 'summary_large_image' },
 };
 
 // Applies the saved theme before the body renders, so a reload never flashes the other one. Blocked storage throws,
