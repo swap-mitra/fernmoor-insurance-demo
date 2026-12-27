@@ -8,7 +8,7 @@ A demo insurance portal where an AI chat looks up the status of a claim, built w
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/portal-dark.png">
-  <img src="docs/portal-light.png" alt="The Fernmoor portal, with two claims and two policies, and a button that opens the claims assistant">
+  <img src="docs/portal-light.png" alt="The Fernmoor portal, with a list of claims and their statuses, and a button that opens the claims assistant">
 </picture>
 
 ## Run it
