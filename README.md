@@ -2,6 +2,8 @@
 
 A mock insurance portal with an AI chat that looks up the status of a claim. The chat is [AI Connect](https://github.com/tensorpass/aiconnect), so answers run on the visitor's own AI account. All data is made up.
 
+**Live demo:** https://insurance-portal-demo-chi.vercel.app
+
 ## Run it
 
 Needs Node.js 24 or later.
