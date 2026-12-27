@@ -4,7 +4,7 @@
 
 A demo insurance portal where an AI chat looks up the status of a claim. The chat is [AI Connect](https://github.com/tensorpass/aiconnect), so answers run on the visitor's own AI account. Fernmoor is a made-up insurer, and so are its policies and claims.
 
-**Live demo:** https://insurance-portal-demo-chi.vercel.app
+**Live demo:** https://fernmoor-insurance-demo.vercel.app
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/portal-dark.png">

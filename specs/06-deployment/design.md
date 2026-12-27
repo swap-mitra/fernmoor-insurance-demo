@@ -11,7 +11,7 @@ No application code changes. Vercel detects Next.js by itself, and its GitHub co
 
 ## Settings in Vercel
 
-- **Project:** import `swap-mitra/insurance-portal-demo`, with the detected settings and no environment variables (R6).
+- **Project:** import `swap-mitra/fernmoor-insurance-demo`, with the detected settings and no environment variables (R6).
 - **Firewall rule (R5):**
 
   | Setting | Value |
