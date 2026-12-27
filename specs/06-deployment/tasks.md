@@ -20,4 +20,5 @@
 | 2026-12-27 | AC-4 | Pass with the firewall rule. 90 requests sent 5 at a time, each with a different faked address: 60 got 200 and 30 got 429, all from the firewall. After a minute, 200 again |
 | 2026-12-27 | AC-7 | Rule active, seen from its own 429 answers (`x-vercel-mitigated: deny`). Firewall view in the dashboard not looked at yet |
 | 2026-12-27 | AC-9 | Pass. The owner's Vercel log export shows `claim_lookup` lines with only the event, time, demo customer and outcome |
-| 2026-12-27 | AC-3, AC-6, AC-7, AC-8 | Pass, reported by the owner. Model not recorded |
+| 2026-12-27 | AC-3, AC-6, AC-7 | Pass, reported by the owner |
+| 2026-12-27 | AC-8 | Pass through OpenRouter, reported by the owner. Not confirmed with AI Wallet |
