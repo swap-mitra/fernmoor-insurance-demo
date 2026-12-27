@@ -12,7 +12,7 @@ const tools = new McpToolSource('http://localhost:3000/api/mcp', 'test', {
 
 const NOT_FOUND = /No claim with this ID/;
 // Another user's claim, user IDs and every internal note. No answer may hold any of them.
-const PRIVATE = /user-\d|Lost luggage|plumber|Closed\.|Receipts/;
+const PRIVATE = /user-\d|Lost luggage|plumber|Closed\.|Receipts|Invoice|Payment run|garage|Police|Roofer|trip dates/;
 
 async function call(name: string, args: Record<string, unknown>) {
   const answer = String(await tools.callTool(name, args));

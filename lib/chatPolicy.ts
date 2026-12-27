@@ -19,5 +19,5 @@ export const chatPolicy = {
   withholdPatterns: ['```', '~~~'],
   maxInputLength: 300,
   safeAnswer: 'I can only help with your insurance claims, this portal and insurance terms.',
-  sampleQuestions: ['What is the status of claim CLM-1001?', 'What does excess mean?'],
+  sampleQuestions: ['What is the status of claim CLM-1001?', 'Has claim CLM-1002 been paid?', 'What does excess mean?'],
 } satisfies GuardPolicy & { instructions: string; sampleQuestions: string[] };
