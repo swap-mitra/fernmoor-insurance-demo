@@ -2,7 +2,7 @@
 
 # Fernmoor
 
-A demo insurance portal where an AI chat looks up the status of a claim. The chat is [AI Connect](https://github.com/tensorpass/aiconnect), so answers run on the visitor's own AI account. Fernmoor is a made-up insurer, and so are its policies and claims.
+A demo insurance portal where an AI chat looks up the status of a claim, built with [TensorPass AI Connect](https://github.com/tensorpass/aiconnect). Visitors connect their own AI account, so the portal needs no AI key and pays for no answers. Fernmoor is a made-up insurer, and so are its policies and claims.
 
 **Live demo:** https://fernmoor-insurance-demo.vercel.app
 
@@ -27,6 +27,18 @@ npm run dev
 A TensorPass site key is optional. To use one, copy `.env.example` to `.env.local` and set it there.
 
 Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+
+## What it uses from TensorPass
+
+| AI Connect feature | Use here |
+| --- | --- |
+| `AiChatPanel` | The claims assistant, with sign-in through [AI Wallet](https://tensorpass.app/wallet) or OpenRouter |
+| `mcp` | Connects the chat to the portal's claim lookup |
+| `guards` | Help keep questions and answers to insurance |
+| `renderToolResults` | Shows the looked-up claim as a card, so the visitor can check the answer |
+| `--aic-*` colors | Give the page and the chat one light and dark theme |
+
+The packages are `@tensorpass/aiconnect` and `@tensorpass/aiconnect-react`. `npm test` also runs the lookup through AI Connect's own `McpToolSource`.
 
 ## How it works
 
