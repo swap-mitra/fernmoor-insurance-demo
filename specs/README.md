@@ -11,4 +11,4 @@
 | 06 Deployment | Approved 2026-12-27 | Written with the build settings | Written with the build settings | Live, owner checks left |
 | 07 Portal UI and dark mode | Approved 2026-12-27 | Approved 2026-12-27 | Approved 2026-12-27 | Done 2026-12-27 |
 | 08 Theme switch | Approved 2026-12-27 | Built in one go, as approved | Built in one go, as approved | Done 2026-12-27 |
-| 09 Branding and repo presentation | Approved 2026-12-27 | Built in one go, as approved | Built in one go, as approved | New address and picture upload left |
+| 09 Branding and repo presentation | Approved 2026-12-27 | Built in one go, as approved | Built in one go, as approved | Picture upload left |
