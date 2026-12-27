@@ -1,0 +1,35 @@
+# Insurance portal demo
+
+A mock insurance portal with an AI chat that looks up the status of a claim. The chat is [AI Connect](https://github.com/tensorpass/aiconnect), so answers run on the visitor's own AI account. All data is made up.
+
+## Run it
+
+Needs Node.js 24 or later.
+
+```bash
+npm ci --ignore-scripts
+npm run dev
+```
+
+1. Open http://localhost:3000 and click **Claims assistant**.
+2. Connect with [AI Wallet](https://tensorpass.app/wallet) or an OpenRouter sign-in.
+3. Ask "What is the status of claim CLM-1001?"
+
+A TensorPass site key is optional. To use one, copy `.env.example` to `.env.local` and set it there.
+
+Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+
+## How it works
+
+- `lib/portal.ts` holds the mock data and `findClaim`, which returns four fields of a user's own claim.
+- `app/api/mcp/route.ts` is the lookup endpoint. AI Connect reads tools over MCP, so it is an MCP server with one tool, `get_claim_status`.
+- `app/ClaimChat.tsx` is the chat. The browser calls the tool and passes the result to the visitor's model.
+
+The endpoint checks the claim ID and only looks among the demo user's claims. Another user's claim gets the same answer as a missing one. There is no login: the demo user is fixed on the server, so do not put real data behind this.
+
+## TODO
+
+- [ ] Metering and rate limiting on the endpoint
+- [ ] Claim status React component with docs and tests
+- [ ] Prompt injection test cases
+- [ ] Half page audit and AI feature scope

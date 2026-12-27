@@ -1,0 +1,132 @@
+/* The --aic-* tokens come from @tensorpass/aiconnect-react/styles.css, so page and panel share light and dark. */
+
+/* AI Connect has no success or soft danger tint. */
+:root {
+  --status-good: #d8f3df;
+  --status-bad: #fbe0dc;
+}
+
+[data-aic-theme='dark'] {
+  --status-good: #143a22;
+  --status-bad: #4a1d17;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-aic-theme='auto'] {
+    --status-good: #143a22;
+    --status-bad: #4a1d17;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--aic-ground);
+  color: var(--aic-ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--aic-cyan-faint);
+  color: var(--aic-ink);
+}
+
+/* The chat panel renders inside the header, so these selectors stay off its own headings, lists and text. */
+main {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 47.5rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Matches the chat button beside it. */
+.theme-switch {
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  border: 1px solid var(--aic-border);
+  border-radius: 12px;
+  background: var(--aic-surface);
+  color: var(--aic-ink);
+  cursor: pointer;
+}
+
+.theme-switch:hover {
+  border-color: var(--aic-field-edge);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--aic-focus);
+  outline-offset: 3px;
+}
+
+main > header,
+main > section li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+main > header > hgroup :is(h1, p),
+main > section :is(h2, h3, p, ul) {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+main > section h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+main > section h3 {
+  font-size: 1rem;
+}
+
+main > header > hgroup p,
+main > section p {
+  color: var(--aic-muted);
+}
+
+main > section ul {
+  padding: 0;
+  border: 1px solid var(--aic-border);
+  border-radius: 12px;
+  background: var(--aic-surface);
+  list-style: none;
+}
+
+main > section li {
+  padding: 1rem 1.25rem;
+}
+
+main > section li + li {
+  border-top: 1px solid var(--aic-border);
+}
+
+.status {
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  background: var(--aic-cyan-faint);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status:is([data-status='Approved'], [data-status='Paid']) {
+  background: var(--status-good);
+}
+
+.status[data-status='Declined'] {
+  background: var(--status-bad);
+}
