@@ -20,7 +20,7 @@ The theme lives in one place, `data-aic-theme` on `<html>`, which already styles
 - **No flash (R4):** the script runs in `<head>`, before the body exists. It changes an attribute React rendered, so `<html>` has `suppressHydrationWarning`.
 - **Name (R6):** the button has the fixed name "Switch between light and dark" and an inline SVG icon.
 - **Status tints:** 07 keyed the dark values on the system setting alone. They now follow `data-aic-theme` the way AI Connect's tokens do.
-- **Scope:** the button and the chat share a `<div>` in the header, so title styles are scoped to `main > header > hgroup` and still do not reach the chat panel.
+- **Scope:** the button and the chat share a `<div>` in the header, so page styles are scoped to `main > hgroup` and `main > section`, and still do not reach the chat panel.
 
 ## Failure handling
 

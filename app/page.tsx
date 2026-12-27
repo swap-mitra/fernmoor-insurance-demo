@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import { claimsOf, DEMO_USER_ID, formatDate, policiesOf } from '../lib/portal.ts';
 import { ClaimChat } from './ClaimChat.tsx';
+import icon from './icon.svg';
 import { ThemeSwitch } from './ThemeSwitch.tsx';
 
 const day = (isoDate: string) => <time dateTime={isoDate}>{formatDate(isoDate)}</time>;
@@ -10,15 +12,19 @@ export default function Home() {
   return (
     <main>
       <header>
-        <hgroup>
-          <h1>Your insurance</h1>
-          <p>Demo portal. All policies and claims are made up.</p>
-        </hgroup>
+        <span className="brand">
+          <Image src={icon} alt="" width={36} height={36} />
+          Fernmoor
+        </span>
         <div className="actions">
           <ThemeSwitch />
           <ClaimChat />
         </div>
       </header>
+      <hgroup>
+        <h1>Your insurance</h1>
+        <p>Demo portal. All policies and claims are made up.</p>
+      </hgroup>
       <section aria-labelledby="claims">
         <h2 id="claims">Claims</h2>
         <ul>
